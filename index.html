@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心臓破里 - Music</title>
+  <style>
+    body {
+      background-color: #0a0a0a;
+      color: #fff;
+      font-family: "Noto Sans JP", sans-serif;
+      margin: 0;
+      padding: 2rem;
+      line-height: 1.6;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      letter-spacing: 2px;
+    }
+
+    .track {
+      border-bottom: 1px solid #333;
+      padding: 1rem 0;
+    }
+
+    .title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    button {
+      background-color: transparent;
+      border: 1px solid #fff;
+      color: #fff;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #fff;
+      color: #000;
+    }
+
+    .description {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: all 0.5s ease;
+      margin-top: 0.5rem;
+      color: #ccc;
+    }
+
+    .description.open {
+      max-height: 200px;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1>心臓破里 - 自作曲一覧</h1>
+
+  <div class="track">
+    <div class="title">
+      <span>自作曲1</span>
+      <button onclick="togglePlay(0)">▶ 再生</button>
+    </div>
+    <audio src="song1.mp3"></audio>
+    <div class="description">
+      <p>この曲は、深夜の街を歩きながら感じた孤独と希望をテーマにしています。</p>
+    </div>
+  </div>
+
+  <div class="track">
+    <div class="title">
+      <span>自作曲2</span>
+      <button onclick="togglePlay(1)">▶ 再生</button>
+    </div>
+    <audio src="song2.mp3"></audio>
+    <div class="description">
+      <p>別れの瞬間を静かに描いたエレクトロニカ。時間が止まるような一曲。</p>
+    </div>
+  </div>
+
+  <script>
+    const tracks = document.querySelectorAll(".track");
+    let currentAudio = null;
+
+    function togglePlay(index) {
+      const track = tracks[index];
+      const audio = track.querySelector("audio");
+      const desc = track.querySelector(".description");
+      const button = track.querySelector("button");
+
+      // 他の曲を止める
+      tracks.forEach((t, i) => {
+        const a = t.querySelector("audio");
+        const d = t.querySelector(".description");
+        const b = t.querySelector("button");
+        if (i !== index) {
+          a.pause();
+          a.currentTime = 0;
+          d.classList.remove("open");
+          b.textContent = "▶ 再生";
+        }
+      });
+
+      // 再生・停止切り替え
+      if (audio.paused) {
+        audio.play();
+        desc.classList.add("open");
+        button.textContent = "⏸ 停止";
+        currentAudio = audio;
+      } else {
+        audio.pause();
+        desc.classList.remove("open");
+        button.textContent = "▶ 再生";
+      }
+
+      // 曲が終わったら自動で閉じる
+      audio.onended = () => {
+        desc.classList.remove("open");
+        button.textContent = "▶ 再生";
+      };
+    }
+  </script>
+</body>
+</html>
